@@ -428,7 +428,7 @@
     for (const route of [...Object.keys(renderers), "Finances", "Bible", "Wish List", "Gift Planner", "Games", "Badges"]) {
       if (route !== "Overview" && !cards.some(c => c[0] === route)) cards.push([route, names[route] || route, "Open " + (names[route] || route), {Calendar:"▦", Chores:"✓", Blog:"✎"}[route] || "◇"]);
     }
-    const p = panel("Home", "A little space for everything that matters.");
+    const p = node("section", undefined, "card mr-panel");
     p.classList.add("mr-home-page");
     const artwork = node("div", undefined, "mr-home-artwork");
     artwork.setAttribute("aria-hidden", "true");
@@ -492,7 +492,9 @@
         ),
       ]),
     );
-    root.append(controls);
+    const customize = disclosure("Customize Home", "home-customize", [controls], false);
+    customize.classList.add("mr-home-customize");
+    root.append(customize);
   }
   function projects(root) {
     const list = data("projects"),
@@ -4105,4 +4107,11 @@
     true,
   );
   render();
+})();
+
+(function(){
+ const header=document.getElementById('appMobileHeader');
+ if(!header)return;
+ const update=()=>document.documentElement.style.setProperty('--dashboard-header-height',header.getBoundingClientRect().height+'px');
+ new ResizeObserver(update).observe(header); update();
 })();

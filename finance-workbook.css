@@ -516,3 +516,12 @@ html body #content#content .wb-income-register .wb-income-row-actions{grid-templ
 html body #content#content .wb-income-register .wb-income-row-actions button{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;display:inline-flex!important;gap:2px!important;justify-content:center!important;}
 html body #content#content .wb-income-register .wb-income-row-actions svg{width:12px!important;height:12px!important;flex:none!important;}
 html body #content#content .finance-recovery-table :is(td,th):is(:nth-child(2),:nth-child(5),:nth-child(6)){white-space:nowrap!important;}
+
+#content .wb-account-metrics { display:flex!important;flex-direction:column!important;gap:8px!important;align-items:flex-end; }
+#content .wb-account-metrics .wb-available strong { font-size:clamp(24px,3vw,36px)!important; }
+#content .wb-period-range,#content .wb-period-note { font-size:14px;line-height:1.5; }
+#content .wb-period-detail { width:100%;padding:12px; }
+#content .wb-period-detail p { margin:8px 0; }
+#content .finance-account-heading { flex-wrap:wrap; }
+#content .finance-account-heading label { display:grid;gap:4px; }
+#content .wb-reconcile-menu:has(.wb-period-detail) { display:flex; flex-wrap:wrap; }
